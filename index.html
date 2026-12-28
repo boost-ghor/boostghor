@@ -1,117 +1,271 @@
-html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BoostGhor</t<!DOCTYPEitle>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoostGhor - Social Media Services</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b0b18;color:white;font-family:Arial}
-header{padding:20px;background:#15152b;display:flex;justify-content:space-between}
-.logo{color:#a78bfa;font-size:24px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin-left:10px}
-.hero{text-align:center;padding:75px 15px;background:linear-gradient(140deg,#38206c,#101020)}
-h1{font-size:36px}
-span{color:#c4a4ff}
-.hero p{line-height:1.8;color:#ddd}
-.btn{display:inline-block;background:#8b5cf6;padding:14px 25px;color:white;text-decoration:none;border-radius:8px;margin-top:15px}
-section{padding:35px 6%}
-.heading{text-align:center;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#19192e;border:1px solid #373050;padding:22px 10px;text-align:center;border-radius:12px}
-.card h3{margin:10px 0}
-.card p{font-size:13px;color:#bbb}
-.emoji{font-size:30px}
-.order{max-width:500px;margin:auto;background:#19192e;padding:20px;border-radius:12px}
-label{display:block;margin:14px 0 7px}
-input,select{width:100%;padding:13px;background:#101020;color:white;border:1px solid #555;border-radius:7px}
-button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:8px;margin-top:20px;font-size:16px}
-footer{text-align:center;padding:25px;background:#15152b;color:#aaa}
-@media(max-width:350px){h1{font-size:28px}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0b18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px;
+  background: #15152b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #a78bfa;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 15px;
+  background: linear-gradient(140deg, #38206c, #101020);
+}
+
+.hero h1 {
+  font-size: 35px;
+}
+
+.highlight {
+  color: #c4a4ff;
+}
+
+.hero p {
+  line-height: 1.8;
+  color: #ddd;
+}
+
+.btn {
+  display: inline-block;
+  background: #8b5cf6;
+  padding: 14px 25px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+section {
+  padding: 35px 6%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: #19192e;
+  border: 1px solid #373050;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.card p {
+  font-size: 13px;
+  color: #bbb;
+}
+
+.emoji {
+  font-size: 30px;
+}
+
+.order {
+  max-width: 500px;
+  margin: auto;
+  background: #19192e;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #101020;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #8b5cf6;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #15152b;
+  color: #aaa;
+}
+
+@media(max-width:350px) {
+  .hero h1 {
+    font-size: 27px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">🚀 BoostGhor</div>
-<nav><a href="#home">Home</a><a href="#services">Services</a></nav>
+  <div class="logo">🚀 BoostGhor</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#account">Login</a>
+  </nav>
 </header>
+
 <div class="hero" id="home">
-<h1>Grow Your <span>Social Media</span></h1>
-<p>আপনার সোশ্যাল মিডিয়া এগিয়ে নিন BoostGhor-এর সাথে।<br>Facebook | Instagram | TikTok | YouTube</p>
-<a class="btn" href="#order">Get Started 🚀</a>
+  <h1>Grow Your <span class="highlight">Social Media</span></h1>
+  <p>
+    আপনার সোশ্যাল মিডিয়া এগিয়ে নিন BoostGhor-এর সাথে।<br>
+    Facebook | Instagram | TikTok | YouTube
+  </p>
+  <a class="btn" href="#order">Get Started 🚀</a>
 </div>
+
 <section id="services">
-<h2 class="heading">Our Services</h2>
-<div class="cards">
-<div class="card"><div class="emoji">📘</div><h3>Facebook</h3><p>Followers, Likes, Views & Comments</p></div>
-<div class="card"><div class="emoji">📸</div><h3>Instagram</h3><p>Followers, Likes & Comments</p></div>
-<div class="card"><div class="emoji">🎵</div><h3>TikTok</h3><p>Followers, Likes & Views</p></div>
-<div class="card"><div class="emoji">▶️</div><h3>YouTube</h3><p>Subscribers, Views & Likes</p></div>
-</div>
+  <h2 class="heading">Our Services</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📘</div>
+      <h3>Facebook</h3>
+      <p>Followers, Likes, Views & Comments</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📸</div>
+      <h3>Instagram</h3>
+      <p>Followers, Likes & Comments</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎵</div>
+      <h3>TikTok</h3>
+      <p>Followers, Likes & Views</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">▶️</div>
+      <h3>YouTube</h3>
+      <p>Subscribers, Views & Likes</p>
+    </div>
+  </div>
 </section>
+
 <section id="order">
-<h2 class="heading">Place Your Order</h2>
-<div class="order">
-<form onsubmit="event.preventDefault();alert('এটি ডেমো ফর্ম। বাস্তব অর্ডারের জন্য ব্যাকএন্ড প্রয়োজন।')">
-<label>Platform</label>
-<select required>
-<option value="">Choose Platform</option>
-<option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option>
-</select>
-<label>Service</label>
-<select required>
-<option value="">Choose Service</option>
-<option>Followers</option><option>Likes</option><option>Views</option><option>Comments</option><option>Subscribers</option>
-</select>
-<label>Profile / Post Link</label>
-<input type="url" placeholder="Enter your link" required>
-<label>Quantity</label>
-<input type="number" min="1" placeholder="Enter quantity" required>
-<button type="submit">Continue Order 🚀</button>
-</form>
-</div>
+  <h2 class="heading">Place Your Order</h2>
+
+  <div class="order">
+    <form onsubmit="event.preventDefault(); alert('এটি ডেমো ফর্ম। বাস্তব অর্ডারের জন্য ব্যাকএন্ড প্রয়োজন।');">
+
+      <label>Platform</label>
+      <select required>
+        <option value="">Choose Platform</option>
+        <option>Facebook</option>
+        <option>Instagram</option>
+        <option>TikTok</option>
+        <option>YouTube</option>
+      </select>
+
+      <label>Service</label>
+      <select required>
+        <option value="">Choose Service</option>
+        <option>Followers</option>
+        <option>Likes</option>
+        <option>Views</option>
+        <option>Comments</option>
+        <option>Subscribers</option>
+      </select>
+
+      <label>Profile / Post Link</label>
+      <input type="url" placeholder="Enter your link" required>
+
+      <label>Quantity</label>
+      <input type="number" min="1" placeholder="Enter quantity" required>
+
+      <button type="submit">Continue Order 🚀</button>
+    </form>
+  </div>
 </section>
-<footer>© 2026 BoostGhor | Grow Your Social Media 🚀</footer>
-  
-<section id="account">
-<h2 class="heading">Welcome to BoostGhor</h2>
-<div class="order">
-<h3>Create Account / Login</h3>
-
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email">
-
-<label>Password</label>
-<input type="password" id="password" placeholder="Enter password">
-
-<button onclick="registerUser()">Create Account</button>
-<button onclick="loginUser()">Login</button>
-
-<p id="message" style="margin-top:15px;color:#c4a4ff"></p>
-</div>
-</section>
-</body>
-</html>
 
 <section id="account">
-<h2 class="heading">Welcome to BoostGhor</h2>
-<div class="order">
-<h3>Create Account / Login</h3>
+  <h2 class="heading">Welcome to BoostGhor</h2>
 
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email">
+  <div class="order">
+    <h3>Create Account / Login</h3>
 
-<label>Password</label>
-<input type="password" id="password" placeholder="Enter password">
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email">
 
-<button onclick="registerUser()">Create Account</button>
-<button onclick="loginUser()">Login</button>
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
 
-<p id="message" style="margin-top:15px;color:#c4a4ff"></p>
-</div>
+    <button type="button" onclick="alert('Account registration এখনো সংযুক্ত করা হয়নি।')">
+      Create Account
+    </button>
+
+    <button type="button" onclick="alert('Login এখনো সংযুক্ত করা হয়নি।')">
+      Login
+    </button>
+
+    <p style="color:#c4a4ff">
+      Welcome to BoostGhor!
+    </p>
+  </div>
 </section>
-</body>
-</html>
+
+<footer>
+  © 2026 BoostGhor | Grow Your Social Media 🚀
+</footer>
 
 </body>
 </html>
