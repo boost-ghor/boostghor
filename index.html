@@ -1,84 +1,77 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BoostGhor — Grow Your Social Media</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoostGhor</title>
 <style>
-:root{--bg:#f5f7fb;--ink:#172033;--muted:#68758b;--blue:#315efb;--purple:#7557f6;--line:#e7ebf3;--white:#fff;--green:#12a879}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;background:var(--bg);color:var(--ink)}
-a{text-decoration:none;color:inherit}.top{background:#101a35;color:#dbe4ff;font-size:12px;padding:9px 5%;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#315efb,#8a55f7);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 6px 16px #315efb40}.brand span{color:var(--blue)}
-.links{display:flex;gap:24px;color:#59657a;font-size:14px;font-weight:650}.actions{display:flex;gap:9px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer;font-size:13px}.outline{background:#fff;border:1px solid var(--line);color:#33415c}.primary{background:linear-gradient(120deg,var(--blue),var(--purple));color:#fff;box-shadow:0 7px 18px #315efb30}
-main{max-width:1160px;margin:auto;padding:30px 22px 60px}.hero{border-radius:24px;padding:42px 42px 38px;background:radial-gradient(circle at 82% 20%,#7c68ff 0,transparent 27%),linear-gradient(120deg,#14264d,#253d83 58%,#5142a8);color:white;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;overflow:hidden;position:relative}
-.eyebrow{display:inline-flex;background:#ffffff1c;border:1px solid #ffffff30;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.8px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1.8px;margin:18px 0 13px;max-width:600px}.hero h1 em{font-style:normal;color:#a9c5ff}.hero p{color:#d4ddfa;line-height:1.7;max-width:520px;font-size:15px}.heroBtns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.hero .primary{background:white;color:#243b85;box-shadow:none}.hero .outline{background:#ffffff14;color:white;border-color:#ffffff55}.visual{display:flex;align-items:center;justify-content:center;min-height:210px}.orbit{width:230px;height:230px;border:1px solid #ffffff35;border-radius:50%;display:grid;place-items:center;position:relative;background:#ffffff0a}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;inset:25px}.orbit:after{inset:53px}.rocket{font-size:75px;filter:drop-shadow(0 12px 12px #1116)}.float{position:absolute;background:white;color:#27375e;padding:10px 13px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:0 10px 28px #101a3540}.f1{top:25px;right:-22px}.f2{bottom:22px;left:-25px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 28px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;align-items:center;gap:12px}.statIcon{width:40px;height:40px;border-radius:12px;background:#eef2ff;display:grid;place-items:center;font-size:19px}.stat b{display:block;font-size:15px}.stat small{color:var(--muted);font-size:11px}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:27px 0 14px;gap:12px}.sectionHead h2{font-size:22px;margin:0;letter-spacing:-.5px}.sectionHead p{margin:5px 0 0;color:var(--muted);font-size:13px}.serviceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.service{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;transition:.2s}.service:hover{transform:translateY(-3px);box-shadow:0 12px 25px #20345b0d}.serviceIcon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:13px}.fb{background:#e9f0ff}.ig{background:#ffedf4}.tt{background:#edf0f4}.yt{background:#fff0ef}.service h3{font-size:15px;margin:0 0 5px}.service p{font-size:12px;color:var(--muted);margin:0 0 13px}.service button{background:#f1f4ff;color:#315efb;width:100%;padding:9px;border:0;border-radius:9px;font-weight:750;cursor:pointer}
-.content{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:26px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px}.panel h2{font-size:19px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px;color:#46536b}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe5ef;border-radius:10px;padding:12px;background:#fbfcff;color:var(--ink);font:inherit;font-size:13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#8097ff;box-shadow:0 0 0 3px #315efb12}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#f2f5ff;color:#52628a;border-radius:10px;padding:11px;font-size:11px;line-height:1.5;margin:12px 0}.submit{width:100%;padding:13px}.notice{font-size:11px;color:#7a879a;line-height:1.55;margin-top:12px}.how{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:#fafbfe}.num{flex:none;width:29px;height:29px;border-radius:9px;background:#e9edff;color:#315efb;display:grid;place-items:center;font-size:12px;font-weight:850}.step b{font-size:13px}.step p{font-size:11px;color:var(--muted);margin:4px 0 0;line-height:1.5}
-.faq{margin-top:25px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px}.faq h2{margin:0 0 12px;font-size:18px}.faq details{border-top:1px solid var(--line);padding:12px 0;font-size:13px}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);font-size:12px;line-height:1.6}
-footer{background:#111b35;color:#d9e1f6;padding:26px 22px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}.foot small{color:#9eabc8}
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#162344;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding:29px 23px}.visual{min-height:160px}.orbit{width:170px;height:170px}.rocket{font-size:55px}.f1{right:-38px}.f2{left:-38px}.stats{grid-template-columns:1fr 1fr}.serviceGrid{grid-template-columns:1fr 1fr}.content{grid-template-columns:1fr}.nav{padding:12px 16px}main{padding:20px 15px 45px}.two{grid-template-columns:1fr}}
-@media(max-width:390px){.actions .outline{display:none}.serviceGrid{gap:9px}.service{padding:13px}.stats{gap:9px}.stat{padding:12px}}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b18;color:white;font-family:Arial}
+header{padding:20px;background:#15152b;display:flex;justify-content:space-between}
+.logo{color:#a78bfa;font-size:24px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:10px}
+.hero{text-align:center;padding:75px 15px;background:linear-gradient(140deg,#38206c,#101020)}
+h1{font-size:36px}
+span{color:#c4a4ff}
+.hero p{line-height:1.8;color:#ddd}
+.btn{display:inline-block;background:#8b5cf6;padding:14px 25px;color:white;text-decoration:none;border-radius:8px;margin-top:15px}
+section{padding:35px 6%}
+.heading{text-align:center;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#19192e;border:1px solid #373050;padding:22px 10px;text-align:center;border-radius:12px}
+.card h3{margin:10px 0}
+.card p{font-size:13px;color:#bbb}
+.emoji{font-size:30px}
+.order{max-width:500px;margin:auto;background:#19192e;padding:20px;border-radius:12px}
+label{display:block;margin:14px 0 7px}
+input,select{width:100%;padding:13px;background:#101020;color:white;border:1px solid #555;border-radius:7px}
+button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:8px;margin-top:20px;font-size:16px}
+footer{text-align:center;padding:25px;background:#15152b;color:#aaa}
+@media(max-width:350px){h1{font-size:28px}}
 </style>
 </head>
 <body>
-<div class="top"><span>⚡ Fast & simple social media services</span><span>বাংলাদেশ · Support: 10 AM – 10 PM</span></div>
-<header><nav class="nav">
-  <a class="brand" href="#"><div class="logo">B</div>Boost<span>Ghor</span></a>
-  <div class="links"><a href="#services">Services</a><a href="#order">New Order</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
-  <div class="actions"><button class="btn outline" onclick="toast('Login system will be connected in the next development step.')">Log in</button><button class="btn primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Get Started</button></div>
-</nav></header>
-<main>
-<section class="hero">
- <div><span class="eyebrow">✦ YOUR SOCIAL GROWTH PARTNER</span><h1>Grow Your Social Media <em>Faster.</em></h1><p>One simple place for Facebook, Instagram, TikTok and YouTube services. Choose a service, submit your link and let our team handle your order.</p>
- <div class="heroBtns"><button class="btn primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Place an Order →</button><button class="btn outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button></div></div>
- <div class="visual"><div class="orbit"><span class="rocket">🚀</span><div class="float f1">📈 Social Growth</div><div class="float f2">✦ Boost your reach</div></div></div>
+<header>
+<div class="logo">🚀 BoostGhor</div>
+<nav><a href="#home">Home</a><a href="#services">Services</a></nav>
+</header>
+<div class="hero" id="home">
+<h1>Grow Your <span>Social Media</span></h1>
+<p>আপনার সোশ্যাল মিডিয়া এগিয়ে নিন BoostGhor-এর সাথে।<br>Facebook | Instagram | TikTok | YouTube</p>
+<a class="btn" href="#order">Get Started 🚀</a>
+</div>
+<section id="services">
+<h2 class="heading">Our Services</h2>
+<div class="cards">
+<div class="card"><div class="emoji">📘</div><h3>Facebook</h3><p>Followers, Likes, Views & Comments</p></div>
+<div class="card"><div class="emoji">📸</div><h3>Instagram</h3><p>Followers, Likes & Comments</p></div>
+<div class="card"><div class="emoji">🎵</div><h3>TikTok</h3><p>Followers, Likes & Views</p></div>
+<div class="card"><div class="emoji">▶️</div><h3>YouTube</h3><p>Subscribers, Views & Likes</p></div>
+</div>
 </section>
-<section class="stats">
- <div class="stat"><div class="statIcon">🌐</div><div><b>4 Platforms</b><small>One dashboard</small></div></div>
- <div class="stat"><div class="statIcon">🛒</div><div><b>Easy Ordering</b><small>Simple order form</small></div></div>
- <div class="stat"><div class="statIcon">🧑‍💻</div><div><b>Manual Review</b><small>Team processed</small></div></div>
- <div class="stat"><div class="statIcon">💬</div><div><b>Friendly Support</b><small>We're here to help</small></div></div>
+<section id="order">
+<h2 class="heading">Place Your Order</h2>
+<div class="order">
+<form onsubmit="event.preventDefault();alert('এটি ডেমো ফর্ম। বাস্তব অর্ডারের জন্য ব্যাকএন্ড প্রয়োজন।')">
+<label>Platform</label>
+<select required>
+<option value="">Choose Platform</option>
+<option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option>
+</select>
+<label>Service</label>
+<select required>
+<option value="">Choose Service</option>
+<option>Followers</option><option>Likes</option><option>Views</option><option>Comments</option><option>Subscribers</option>
+</select>
+<label>Profile / Post Link</label>
+<input type="url" placeholder="Enter your link" required>
+<label>Quantity</label>
+<input type="number" min="1" placeholder="Enter quantity" required>
+<button type="submit">Continue Order 🚀</button>
+</form>
+</div>
 </section>
-<div class="sectionHead" id="services"><div><h2>Explore Our Services</h2><p>Choose your platform to get started.</p></div></div>
-<section class="serviceGrid">
- <article class="service"><div class="serviceIcon fb">📘</div><h3>Facebook</h3><p>Followers · Likes · Views · Comments</p><button onclick="choose('Facebook')">View services →</button></article>
- <article class="service"><div class="serviceIcon ig">📸</div><h3>Instagram</h3><p>Followers · Likes · Comments · Views</p><button onclick="choose('Instagram')">View services →</button></article>
- <article class="service"><div class="serviceIcon tt">🎵</div><h3>TikTok</h3><p>Followers · Likes · Views</p><button onclick="choose('TikTok')">View services →</button></article>
- <article class="service"><div class="serviceIcon yt">▶️</div><h3>YouTube</h3><p>Subscribers · Views · Likes</p><button onclick="choose('YouTube')">View services →</button></article>
-</section>
-<section class="content">
- <div class="panel" id="order"><h2>Place a New Order</h2><p class="sub">Fill in the details. Your order will be reviewed manually by our admin.</p>
-  <form onsubmit="submitOrder(event)">
-   <div class="field"><label>Platform</label><select id="platform" required><option value="">Select platform</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option></select></div>
-   <div class="field"><label>Service</label><select id="service" required><option value="">Select a service</option><option>Followers</option><option>Likes</option><option>Views</option><option>Comments</option><option>Subscribers</option></select></div>
-   <div class="field"><label>Profile / Post URL</label><input id="url" type="url" placeholder="https://..." required></div>
-   <div class="two"><div class="field"><label>Quantity</label><input id="qty" type="number" min="1" placeholder="e.g. 1000" required></div><div class="field"><label>Your contact (optional)</label><input id="contact" placeholder="WhatsApp / phone"></div></div>
-   <div class="field"><label>Additional note (optional)</label><textarea id="note" rows="2" placeholder="Write any special instructions"></textarea></div>
-   <div class="note">Demo preview: this form does not send a real order or collect payment yet. Connect a secure backend before accepting customers.</div>
-   <button class="btn primary submit" type="submit">Submit Order Request →</button>
-  </form><p class="notice">Please make sure the link is public and correct. Orders are not automatically processed in this demo.</p>
- </div>
- <div class="panel" id="how"><h2>How BoostGhor Works</h2><p class="sub">A simple manual order process.</p><div class="how">
-  <div class="step"><div class="num">01</div><div><b>Choose a platform</b><p>Select Facebook, Instagram, TikTok or YouTube and choose the service you need.</p></div></div>
-  <div class="step"><div class="num">02</div><div><b>Submit your order details</b><p>Enter the public profile or post link and the quantity you want.</p></div></div>
-  <div class="step"><div class="num">03</div><div><b>Admin reviews the request</b><p>Your team checks the order, confirms the price and contacts the customer.</p></div></div>
-  <div class="step"><div class="num">04</div><div><b>Track the order status</b><p>After backend setup, customers can view Pending, Processing and Completed orders.</p></div></div>
- </div></div>
-</section>
-<section class="faq" id="faq"><h2>Frequently Asked Questions</h2>
- <details><summary>How do I place an order?</summary><p>Choose a platform and service, add the public link and quantity, then submit your request.</p></details>
- <details><summary>Are orders processed automatically?</summary><p>No. This design is for manual processing by the BoostGhor admin.</p></details>
- <details><summary>Can I pay online?</summary><p>Online payment is not connected in this preview. A verified payment flow can be added during backend development.</p></details>
-</section>
-</main>
-<footer><div class="foot"><div><b style="font-size:16px">BoostGhor</b><br><small>Grow Your Social Media Faster.</small></div><div>Facebook · Instagram · TikTok · YouTube<br><small>© 2026 BoostGhor. All rights reserved.</small></div></div></footer>
-<div class="toast" id="toast"></div>
-<script>
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function choose(p){document.getElementById('platform').value=p;document.getElementById('order').scrollIntoView({behavior:'smooth'});toast(p+' selected. Choose a service below.')}
-function submitOrder(e){e.preventDefault();const p=document.getElementById('platform').value,s=document.getElementById('service').value,q=document.getElementById('qty').value;toast('Demo only: '+p+' '+s+' request for '+q+' is not sent.');}
-</script>
-</body></html>
+<footer>© 2026 BoostGhor | Grow Your Social Media 🚀</footer>
+</body>
+</html>
