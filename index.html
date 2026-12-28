@@ -1,18 +1,18 @@
 
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BoostGhor</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b18;color:white;font-family:Arial}
-header{padding:20px;background:#15152b;display:flex;justify-content:space-between}
+header{padding:20px;background:#15152b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .logo{color:#a78bfa;font-size:24px;font-weight:bold}
 nav a{color:white;text-decoration:none;margin-left:10px}
-.hero{text-align:center;padding:75px 15px;background:linear-gradient(140deg,#38206c,#101020)}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(140deg,#38206c,#101020)}
 h1{font-size:36px}
 span{color:#c4a4ff}
 .hero p{line-height:1.8;color:#ddd}
@@ -27,21 +27,32 @@ section{padding:35px 6%}
 .order{max-width:500px;margin:auto;background:#19192e;padding:20px;border-radius:12px}
 label{display:block;margin:14px 0 7px}
 input,select{width:100%;padding:13px;background:#101020;color:white;border:1px solid #555;border-radius:7px}
-button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:8px;margin-top:20px;font-size:16px}
+button{width:100%;padding:14px;background:#8b5cf6;color:white;border:0;border-radius:8px;margin-top:15px;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5}
+#message{color:#c4a4ff;overflow-wrap:anywhere;line-height:1.6}
 footer{text-align:center;padding:25px;background:#15152b;color:#aaa}
 @media(max-width:350px){h1{font-size:28px}}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">🚀 BoostGhor</div>
-<nav><a href="#home">Home</a><a href="#services">Services</a></nav>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#account">Account</a>
+</nav>
 </header>
+
 <div class="hero" id="home">
 <h1>Grow Your <span>Social Media</span></h1>
-<p>আপনার সোশ্যাল মিডিয়া এগিয়ে নিন BoostGhor-এর সাথে।<br>Facebook | Instagram | TikTok | YouTube</p>
+<p>আপনার সোশ্যাল মিডিয়া এগিয়ে নিন BoostGhor-এর সাথে।<br>
+Facebook | Instagram | TikTok | YouTube</p>
 <a class="btn" href="#order">Get Started 🚀</a>
 </div>
+
 <section id="services">
 <h2 class="heading">Our Services</h2>
 <div class="cards">
@@ -51,19 +62,27 @@ footer{text-align:center;padding:25px;background:#15152b;color:#aaa}
 <div class="card"><div class="emoji">▶️</div><h3>YouTube</h3><p>Subscribers, Views & Likes</p></div>
 </div>
 </section>
+
 <section id="order">
 <h2 class="heading">Place Your Order</h2>
 <div class="order">
-<form onsubmit="event.preventDefault();alert('এটি ডেমো ফর্ম। বাস্তব অর্ডারের জন্য ব্যাকএন্ড প্রয়োজন।')">
+<form onsubmit="event.preventDefault();alert('এটি এখন Demo Order Form।')">
 <label>Platform</label>
 <select required>
 <option value="">Choose Platform</option>
-<option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option>
+<option>Facebook</option>
+<option>Instagram</option>
+<option>TikTok</option>
+<option>YouTube</option>
 </select>
 <label>Service</label>
 <select required>
 <option value="">Choose Service</option>
-<option>Followers</option><option>Likes</option><option>Views</option><option>Comments</option><option>Subscribers</option>
+<option>Followers</option>
+<option>Likes</option>
+<option>Views</option>
+<option>Comments</option>
+<option>Subscribers</option>
 </select>
 <label>Profile / Post Link</label>
 <input type="url" placeholder="Enter your link" required>
@@ -73,26 +92,169 @@ footer{text-align:center;padding:25px;background:#15152b;color:#aaa}
 </form>
 </div>
 </section>
-<footer>© 2026 BoostGhor | Grow Your Social Media 🚀</footer>
-  
+
 <section id="account">
 <h2 class="heading">Welcome to BoostGhor</h2>
 <div class="order">
+
 <h3>Create Account / Login</h3>
 
 <label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email">
+<input type="email" id="email" placeholder="Enter your email" autocomplete="email">
 
 <label>Password</label>
-<input type="password" id="password" placeholder="Enter password">
+<input type="password" id="password" placeholder="Enter password" autocomplete="current-password">
 
-<button onclick="registerUser()">Create Account</button>
-<button onclick="loginUser()">Login</button>
+<button type="button" id="registerBtn" onclick="registerUser()">Create Account</button>
+<button type="button" id="loginBtn" onclick="loginUser()">Login</button>
+<button type="button" id="logoutBtn" onclick="logoutUser()" style="display:none;background:#dc3545">Logout</button>
 
-<p id="message" style="margin-top:15px;color:#c4a4ff"></p>
+<p id="message">Email ও Password দিয়ে Account তৈরি করুন।</p>
+<p id="userInfo"></p>
+
 </div>
 </section>
-</body>
-</html>
+
+<footer>© 2026 BoostGhor | Grow Your Social Media 🚀</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://zieqkymmbrlpuhfzowos.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gRiPIuszmquSbBOuoa6uJA_UzvnCWr8";
+
+let db = null;
+
+const msg = document.getElementById("message");
+
+function showMessage(text) {
+  msg.textContent = text;
+}
+
+function getInputs() {
+  return {
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  };
+}
+
+function getClient() {
+  if (!window.supabase) {
+    throw new Error("Supabase Library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+  }
+  if (!db) {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+  return db;
+}
+
+async function registerUser() {
+  const btn = document.getElementById("registerBtn");
+  try {
+    const {email, password} = getInputs();
+
+    if (!email || !password) {
+      showMessage("Email ও Password লিখুন।");
+      return;
+    }
+    if (password.length < 6) {
+      showMessage("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+      return;
+    }
+
+    btn.disabled = true;
+    showMessage("Account তৈরি হচ্ছে...");
+
+    const client = getClient();
+    const {data, error} = await client.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showMessage("অভিনন্দন! Account তৈরি হয়েছে এবং Login সফল হয়েছে।");
+    } else {
+      showMessage("Account তৈরি হয়েছে। Email-এ verification link পাঠানো হয়েছে। Email verify করে Login করুন।");
+    }
+
+    await checkUser();
+
+  } catch (error) {
+    showMessage("সমস্যা: " + error.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function loginUser() {
+  const btn = document.getElementById("loginBtn");
+  try {
+    const {email, password} = getInputs();
+
+    if (!email || !password) {
+      showMessage("Email ও Password লিখুন।");
+      return;
+    }
+
+    btn.disabled = true;
+    showMessage("Login হচ্ছে...");
+
+    const client = getClient();
+    const {error} = await client.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    showMessage("Login সফল হয়েছে! স্বাগতম BoostGhor-এ।");
+    await checkUser();
+
+  } catch (error) {
+    showMessage("Login সমস্যা: " + error.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function logoutUser() {
+  try {
+    const client = getClient();
+    const {error} = await client.auth.signOut();
+    if (error) throw error;
+
+    showMessage("আপনি Logout করেছেন।");
+    await checkUser();
+
+  } catch (error) {
+    showMessage("Logout সমস্যা: " + error.message);
+  }
+}
+
+async function checkUser() {
+  try {
+    const client = getClient();
+    const {data, error} = await client.auth.getUser();
+
+    if (error) throw error;
+
+    const user = data.user;
+    const loggedIn = !!user;
+
+    document.getElementById("registerBtn").style.display = loggedIn ? "none" : "block";
+    document.getElementById("loginBtn").style.display = loggedIn ? "none" : "block";
+    document.getElementById("logoutBtn").style.display = loggedIn ? "block" : "none";
+    document.getElementById("userInfo").textContent = loggedIn ? "Logged in: " + user.email : "";
+
+  } catch (error) {
+    showMessage("সংযোগ সমস্যা: " + error.message);
+  }
+}
+
+checkUser();
+</script>
+
 </body>
 </html>
